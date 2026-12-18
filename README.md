@@ -17,7 +17,7 @@ A zero-budget home SOC lab that combines **defensive security operations** (SIEM
 | Metric (ubuntu-endpoint-01) | Before | After |
 |---|---|---|
 | CIS Ubuntu 24.04 SCA score (Wazuh) | 47% | TBD (Lab 01) |
-| Critical vulnerabilities (Wazuh Vulnerability Detection) | 85 | TBD (Lab 01) |
+| Critical vulnerabilities (Wazuh Vulnerability Detection) | 34 | TBD (Lab 01) |
 | MITRE ATT&CK techniques with working detections | 0 | TBD (Lab 02) |
 | Median alert triage time, manual vs. LLM-assisted | TBD | TBD (Lab 03) |
 

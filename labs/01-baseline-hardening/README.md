@@ -15,11 +15,11 @@ VM sizing, network, Wazuh version, benchmark/policy ID used.
 | Metric | Before | After |
 |---|---|---|
 | CIS SCA score | 47% | TBD |
-| SCA checks passed / failed / not applicable | TBD | TBD |
-| Critical vulnerabilities (agent 001) | 85 | TBD |
-| Unique CVEs among criticals | TBD | TBD |
-| Unique vulnerable packages among criticals | TBD | TBD |
-| Running kernel | TBD (flagged package: linux-image-6.8.0-100-generic) | TBD |
+| SCA checks passed / failed / not applicable | 113 / 124 / 42 | TBD |
+| Critical vulnerabilities (agent 001) | 34 (High: 780) | TBD |
+| Unique CVEs among criticals | 26 | TBD |
+| Unique vulnerable packages among criticals | 9 | TBD |
+| Running kernel | linux-image-6.8.0-149-generic | TBD |
 
 ## 4. Method - what changed and why
 
