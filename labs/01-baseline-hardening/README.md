@@ -25,7 +25,7 @@ VM sizing, network, Wazuh version, benchmark/policy ID used.
 
 | Block | Controls | SCA delta | Rationale | Risk / side effects |
 |---|---|---|---|---|
-| patch + cleanup | | | | |
+| patch + cleanup | apt-get full-upgrade + autoremove --purge + manual purge of residual previous kernel packages (linux-*-6.8.0-149* after dry-run check) + update-grub. Upgraded to kernel 6.8.0-155-generic and updated userland packages. | +3% (47% → 50%) (CVEs: 34→15 Critical, 780→488 High) | Remediate known CVEs in the kernel and system packages. Manual purge was required because APT retains the penultimate kernel by default, causing Wazuh to keep inventorying it and inflating vulnerability counts. | Requires system reboot (downtime). Potential driver/module incompatibility with the new kernel and loss of previous kernel fallback option in GRUB. |
 | fs | | | | |
 | sysctl | | | | |
 | ssh | | | | |
