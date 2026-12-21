@@ -8,7 +8,7 @@ A zero-budget home SOC lab that combines **defensive security operations** (SIEM
 
 | Lab | Topic | Status | Write-up |
 |---|---|---|---|
-| 01 | Baseline hardening and vulnerability remediation (CIS Ubuntu 24.04) | 	Completed | [labs/01-baseline-hardening](labs/01-baseline-hardening/) |
+| 01 | Baseline hardening and vulnerability remediation (CIS Ubuntu 24.04) | 	Completed (Post-completion review planned: further CIS control analysis and remediation optimization to improve compliance coverage.) | [labs/01-baseline-hardening](labs/01-baseline-hardening/) |
 | 02 | Attack simulation and custom detections (MITRE ATT&CK) | In Progress | [labs/02-detection-and-attack-simulation](labs/02-detection-and-attack-simulation/) |
 | 03 | AI-assisted alert triage (Wazuh API + local LLM) | Planned | [labs/03-ai-alert-triage](labs/03-ai-alert-triage/) |
 
