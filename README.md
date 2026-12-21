@@ -8,16 +8,16 @@ A zero-budget home SOC lab that combines **defensive security operations** (SIEM
 
 | Lab | Topic | Status | Write-up |
 |---|---|---|---|
-| 01 | Baseline hardening and vulnerability remediation (CIS Ubuntu 24.04) | In progress | [labs/01-baseline-hardening](labs/01-baseline-hardening/) |
-| 02 | Attack simulation and custom detections (MITRE ATT&CK) | Planned | [labs/02-detection-and-attack-simulation](labs/02-detection-and-attack-simulation/) |
+| 01 | Baseline hardening and vulnerability remediation (CIS Ubuntu 24.04) | 	Completed | [labs/01-baseline-hardening](labs/01-baseline-hardening/) |
+| 02 | Attack simulation and custom detections (MITRE ATT&CK) | In Progress | [labs/02-detection-and-attack-simulation](labs/02-detection-and-attack-simulation/) |
 | 03 | AI-assisted alert triage (Wazuh API + local LLM) | Planned | [labs/03-ai-alert-triage](labs/03-ai-alert-triage/) |
 
 ## Headline results
 
 | Metric (ubuntu-endpoint-01) | Before | After |
 |---|---|---|
-| CIS Ubuntu 24.04 SCA score (Wazuh) | 47% | TBD (Lab 01) |
-| Critical vulnerabilities (Wazuh Vulnerability Detection) | 34 | TBD (Lab 01) |
+| CIS Ubuntu 24.04 SCA score (Wazuh) | 47% | 60% |
+| Critical vulnerabilities (Wazuh Vulnerability Detection) | 34 | 15 |
 | MITRE ATT&CK techniques with working detections | 0 | TBD (Lab 02) |
 | Median alert triage time, manual vs. LLM-assisted | TBD | TBD (Lab 03) |
 
@@ -117,4 +117,4 @@ All attack simulation happens against VMs I own, on an isolated virtual network.
 ## Author
 
 **Josué Solís Leiva** - Computer Engineer (ULACIT), SSCP (ISC2), Cybersecurity Challenge Costa Rica national top 6 (2025). Costa Rica.
-<!-- TODO: add LinkedIn / email -->
+leivmn@protonmail.com
