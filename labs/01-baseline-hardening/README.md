@@ -26,7 +26,7 @@ VM sizing, network, Wazuh version, benchmark/policy ID used.
 | Block | Controls | SCA delta | Rationale | Risk / side effects |
 |---|---|---|---|---|
 | patch + cleanup | apt-get full-upgrade + autoremove --purge + manual purge of residual previous kernel packages (linux-*-6.8.0-149* after dry-run check) + update-grub. Upgraded to kernel 6.8.0-155-generic and updated userland packages. | +3% (47% → 50%) (CVEs: 34→15 Critical, 780→488 High) | Remediate known CVEs in the kernel and system packages. Manual purge was required because APT retains the penultimate kernel by default, causing Wazuh to keep inventorying it and inflating vulnerability counts. | Requires system reboot (downtime). Potential driver/module incompatibility with the new kernel and loss of previous kernel fallback option in GRUB. |
-| fs | | | | |
+| fs | Blacklisted and disabled loading (install /bin/false) for cramfs, freevxfs, hfs, hfsplus, jffs2, udf, and usb-storage via /etc/modprobe.d/60-cis-fs.conf (CIS 1.1.1.1–1.1.1.9), plus manual audit/blocking of afs. | 0% (50% → 50%, 120/117) | Defense-in-depth to prevent loading obscure filesystem parsers or USB storage drivers. Score remained flat because checks 35500–35508 already passed on the base image, while grouped check 35509 (CIS 1.1.1.10, Condition: all) requires blocking 12 modules simultaneously—including ext, fat, and fuse—which was intentionally omitted (risk acceptance) to avoid breaking root/system mounts. | Disables USB mass storage, CD/DVD (udf), and afs mounts if ever needed locally. |
 | sysctl | | | | |
 | ssh | | | | |
 | firewall | | | | |
