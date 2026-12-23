@@ -1,0 +1,209 @@
+### date
+2026-12-20T17:11:54+00:00
+### os / kernel
+Ubuntu 24.04.5 LTS
+6.8.0-155-generic
+### upgradable packages
+Listing...
+### installed kernels
+linux-image-6.8.0-155-generic 6.8.0-155.155
+linux-image-generic 6.8.0-155.155
+### listening sockets
+Netid State  Recv-Q Send-Q                     Local Address:Port Peer Address:PortProcess                                                
+udp   UNCONN 0      0                             127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=639,fd=16))             
+udp   UNCONN 0      0                          127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=639,fd=14))             
+udp   UNCONN 0      0                   192.168.100.35%ens18:68        0.0.0.0:*    users:(("systemd-network",pid=646,fd=22))             
+udp   UNCONN 0      0      [fe80::be24:11ff:fe89:757c]%ens18:546          [::]:*    users:(("systemd-network",pid=646,fd=23))             
+tcp   LISTEN 0      4096                       127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=639,fd=15))             
+tcp   LISTEN 0      4096                          127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=639,fd=17))             
+tcp   LISTEN 0      4096                             0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=2037,fd=3),("systemd",pid=1,fd=93))
+tcp   LISTEN 0      4096                                [::]:22           [::]:*    users:(("sshd",pid=2037,fd=4),("systemd",pid=1,fd=94))
+### enabled services
+UNIT FILE                              STATE   PRESET
+apport-autoreport.path                 enabled enabled
+tpm-udev.path                          enabled enabled
+apparmor.service                       enabled enabled
+apport.service                         enabled enabled
+blk-availability.service               enabled enabled
+cloud-config.service                   enabled enabled
+cloud-final.service                    enabled enabled
+cloud-init-local.service               enabled enabled
+cloud-init.service                     enabled enabled
+console-setup.service                  enabled enabled
+cron.service                           enabled enabled
+dmesg.service                          enabled enabled
+e2scrub_reap.service                   enabled enabled
+finalrd.service                        enabled enabled
+getty@.service                         enabled enabled
+gpu-manager.service                    enabled enabled
+grub-common.service                    enabled enabled
+grub-initrd-fallback.service           enabled enabled
+keyboard-setup.service                 enabled enabled
+lvm2-monitor.service                   enabled enabled
+ModemManager.service                   enabled enabled
+multipathd.service                     enabled enabled
+networkd-dispatcher.service            enabled enabled
+open-iscsi.service                     enabled enabled
+open-vm-tools.service                  enabled enabled
+pollinate.service                      enabled enabled
+rsyslog.service                        enabled enabled
+secureboot-db.service                  enabled enabled
+setvtrgb.service                       enabled enabled
+snapd.apparmor.service                 enabled enabled
+snapd.autoimport.service               enabled enabled
+snapd.core-fixup.service               enabled enabled
+snapd.recovery-chooser-trigger.service enabled enabled
+snapd.seeded.service                   enabled enabled
+snapd.service                          enabled enabled
+snapd.system-shutdown.service          enabled enabled
+sysstat.service                        enabled enabled
+systemd-networkd-wait-online.service   enabled enabled
+systemd-networkd.service               enabled enabled
+systemd-pstore.service                 enabled enabled
+systemd-resolved.service               enabled enabled
+systemd-timesyncd.service              enabled enabled
+thermald.service                       enabled enabled
+ua-reboot-cmds.service                 enabled enabled
+ubuntu-advantage.service               enabled enabled
+udisks2.service                        enabled enabled
+ufw.service                            enabled enabled
+unattended-upgrades.service            enabled enabled
+vgauth.service                         enabled enabled
+wazuh-agent.service                    enabled enabled
+apport-forward.socket                  enabled enabled
+cloud-init-hotplugd.socket             enabled enabled
+dm-event.socket                        enabled enabled
+iscsid.socket                          enabled enabled
+lvm2-lvmpolld.socket                   enabled enabled
+lxd-installer.socket                   enabled enabled
+multipathd.socket                      enabled enabled
+snapd.socket                           enabled enabled
+ssh.socket                             enabled enabled
+systemd-networkd.socket                enabled enabled
+uuidd.socket                           enabled enabled
+remote-fs.target                       enabled enabled
+apport-autoreport.timer                enabled enabled
+apt-daily-upgrade.timer                enabled enabled
+apt-daily.timer                        enabled enabled
+dpkg-db-backup.timer                   enabled enabled
+e2scrub_all.timer                      enabled enabled
+fstrim.timer                           enabled enabled
+fwupd-refresh.timer                    enabled enabled
+logrotate.timer                        enabled enabled
+man-db.timer                           enabled enabled
+mdcheck_continue.timer                 enabled enabled
+mdcheck_start.timer                    enabled enabled
+mdmonitor-oneshot.timer                enabled enabled
+motd-news.timer                        enabled enabled
+snapd.snap-repair.timer                enabled enabled
+sysstat-collect.timer                  enabled enabled
+sysstat-summary.timer                  enabled enabled
+ua-timer.timer                         enabled enabled
+update-notifier-download.timer         enabled enabled
+update-notifier-motd.timer             enabled enabled
+
+81 unit files listed.
+### sshd effective config
+acceptenv LANG
+acceptenv LC_*
+addressfamily any
+allowagentforwarding yes
+allowstreamlocalforwarding yes
+allowtcpforwarding yes
+authenticationmethods any
+authorizedkeyscommand none
+authorizedkeyscommanduser none
+authorizedkeysfile .ssh/authorized_keys .ssh/authorized_keys2
+authorizedprincipalscommand none
+authorizedprincipalscommanduser none
+authorizedprincipalsfile none
+banner none
+casignaturealgorithms ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+channeltimeout none
+chrootdirectory none
+ciphers chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
+clientalivecountmax 3
+clientaliveinterval 0
+compression yes
+debianbanner yes
+disableforwarding no
+exposeauthinfo no
+fingerprinthash SHA256
+forcecommand none
+gatewayports no
+gssapiauthentication no
+gssapicleanupcredentials yes
+gssapikexalgorithms gss-group14-sha256-,gss-group16-sha512-,gss-nistp256-sha256-,gss-curve25519-sha256-,gss-group14-sha1-,gss-gex-sha1-
+gssapikeyexchange no
+gssapistorecredentialsonrekey no
+gssapistrictacceptorcheck yes
+hostbasedacceptedalgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+hostbasedauthentication no
+hostbasedusesnamefrompacketonly no
+hostkeyagent none
+hostkeyalgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+hostkey /etc/ssh/ssh_host_ecdsa_key
+hostkey /etc/ssh/ssh_host_ed25519_key
+hostkey /etc/ssh/ssh_host_rsa_key
+ignorerhosts yes
+ignoreuserknownhosts no
+ipqos lowdelay throughput
+kbdinteractiveauthentication no
+kerberosauthentication no
+kerberosorlocalpasswd yes
+kerberosticketcleanup yes
+kexalgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256
+listenaddress 0.0.0.0:22
+listenaddress [::]:22
+logingracetime 120
+loglevel INFO
+macs umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
+maxauthtries 6
+maxsessions 10
+maxstartups 10:30:100
+modulifile /etc/ssh/moduli
+passwordauthentication yes
+permitemptypasswords no
+permitlisten any
+permitopen any
+permitrootlogin without-password
+permittty yes
+permittunnel no
+permituserenvironment no
+permituserrc yes
+persourcemaxstartups none
+persourcenetblocksize 32:128
+pidfile /run/sshd.pid
+port 22
+printlastlog yes
+printmotd no
+pubkeyacceptedalgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+pubkeyauthentication yes
+pubkeyauthoptions none
+rekeylimit 0 0
+requiredrsasize 1024
+revokedkeys none
+securitykeyprovider internal
+streamlocalbindmask 0177
+streamlocalbindunlink no
+strictmodes yes
+subsystem sftp /usr/lib/openssh/sftp-server 
+syslogfacility AUTH
+tcpkeepalive yes
+trustedusercakeys none
+unusedconnectiontimeout none
+usedns no
+usepam yes
+versionaddendum none
+x11displayoffset 10
+x11forwarding yes
+x11uselocalhost yes
+xauthlocation /usr/bin/xauth
+### firewall
+Status: inactive
+### sysctl (selected)
+kernel.randomize_va_space = 2
+kernel.yama.ptrace_scope = 1
+net.ipv4.ip_forward = 0
+net.ipv4.conf.all.accept_redirects = 1
+### mount options
