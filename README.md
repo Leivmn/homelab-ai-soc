@@ -8,7 +8,7 @@ A zero-budget home SOC lab that combines **defensive security operations** (SIEM
 
 | Lab | Topic | Status | Write-up |
 |---|---|---|---|
-| 01 | Baseline hardening and vulnerability remediation (CIS Ubuntu 24.04) | 	Completed (Post-completion review planned: further CIS control analysis and remediation optimization to improve compliance coverage.) | [labs/01-baseline-hardening](labs/01-baseline-hardening/) |
+| 01 | Baseline hardening and vulnerability remediation (CIS Ubuntu 24.04) | Completed | [labs/01-baseline-hardening](labs/01-baseline-hardening/) |
 | 02 | Attack simulation and custom detections (MITRE ATT&CK) | In Progress | [labs/02-detection-and-attack-simulation](labs/02-detection-and-attack-simulation/) |
 | 03 | AI-assisted alert triage (Wazuh API + local LLM) | Planned | [labs/03-ai-alert-triage](labs/03-ai-alert-triage/) |
 
@@ -16,10 +16,13 @@ A zero-budget home SOC lab that combines **defensive security operations** (SIEM
 
 | Metric (ubuntu-endpoint-01) | Before | After |
 |---|---|---|
-| CIS Ubuntu 24.04 SCA score (Wazuh) | 47% | 60% |
-| Critical vulnerabilities (Wazuh Vulnerability Detection) | 34 | 15 |
+| CIS Ubuntu 24.04 SCA score (Wazuh) | 50% | 60% |
+| Critical vulnerabilities (Wazuh Vulnerability Detection) | 34 | 8 |
+| High vulnerabilities | 780 | 344 |
 | MITRE ATT&CK techniques with working detections | 0 | TBD (Lab 02) |
 | Median alert triage time, manual vs. LLM-assisted | TBD | TBD (Lab 03) |
+
+Before: Dec 18, 2026. After: Dec 31, 2026. Vulnerability counts are a dated snapshot and move as the CVE feed changes. The first scan reported 47%, a cold-boot artifact explained in [Lab 01](labs/01-baseline-hardening/).
 
 Numbers are filled in only when the evidence is committed under each lab's `evidence/` folder.
 
@@ -78,11 +81,11 @@ A Python pipeline that pulls alerts from Wazuh, asks a local LLM for a structure
 | SIEM/XDR operations (Wazuh), log analysis | All labs |
 | Vulnerability management and prioritization | Lab 01 |
 | System hardening (CIS), configuration auditing | Lab 01 |
-| Detection engineering, MITRE ATT&CK mapping | Lab 02 |
-| Adversary simulation (controlled, isolated) | Lab 02 |
-| Security automation (Python, REST APIs) | Lab 03 |
-| Applied AI for security, LLM risk awareness | Lab 03 |
-| Documentation and communication | Every lab has a write-up and a 90-second interview pitch |
+| Detection engineering, MITRE ATT&CK mapping | Lab 02 (planned) |
+| Adversary simulation (controlled, isolated) | Lab 02 (planned) |
+| Security automation (Python, REST APIs) | Lab 03 (planned) |
+| Applied AI for security, LLM risk awareness | Lab 03 (planned) |
+| Documentation and communication | One write-up per lab |
 
 ## Repository layout
 
@@ -116,5 +119,5 @@ All attack simulation happens against VMs I own, on an isolated virtual network.
 
 ## Author
 
-**Josué Solís Leiva** - Computer Engineer (ULACIT), SSCP (ISC2), Cybersecurity Challenge Costa Rica national top 6 (2025). Costa Rica.
+**Josué Solís Leiva** - Computer Engineer (ULACIT), SSCP (ISC2), Cybersecurity Challenge Costa Rica national top 6, team (2025). Costa Rica.
 leivmn@protonmail.com
