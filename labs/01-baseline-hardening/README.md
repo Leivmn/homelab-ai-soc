@@ -2,30 +2,31 @@
 
 **Target:** `ubuntu-endpoint-01` (Ubuntu 24.04 LTS, Wazuh agent 001)
 **Tooling:** Wazuh 4.14 (Vulnerability Detection + SCA), CIS Ubuntu 24.04 Benchmark
-**Status:** In progress
+**Status:** Completed
 
 ## 1. Objective
-What posture problem am I solving, and how will I know it worked?
+Measure the security posture of a default Ubuntu 24.04 endpoint, reduce known vulnerabilities and CIS failures, and record the side effects of each change.
 
 ## 2. Environment
-VM sizing, network, Wazuh version, benchmark/policy ID used.
+Proxmox VE VM with 2 vCPU and 2 GB RAM. Wazuh 4.14.13. SCA policy `cis_ubuntu24-04`.
 
 ## 3. Results
 
-| Metric | Before | After |
+| Metric | Before (Dec 18) | After (Dec 31) |
 |---|---|---|
-| CIS SCA score | 47% | 60% |
-| SCA checks passed / failed / not applicable | 113 / 124 / 42 | 159 / 104 / 16 |
-| Critical vulnerabilities (agent 001) | 34 (High: 780) | 15 (488) |
-| Unique CVEs among criticals | 26 | 15 |
-| Unique vulnerable packages among criticals | 9 | 1 |
-| Running kernel | linux-image-6.8.0-149-generic | linux-image-6.8.0-155-generic |
+| CIS SCA score | 50% (first scan: 47%, see Findings) | 60% |
+| SCA checks passed / failed / not applicable | 120 / 117 / 42 | 159 / 104 / 16 |
+| Critical vulnerabilities | 34 | 8 |
+| High vulnerabilities | 780 | 344 |
+| Running kernel | 6.8.0-149-generic | 6.8.0-163-generic |
+
+Block-by-block score changes below come from the first run (kernel 155). The final state was measured on kernel 163.
 
 ## 4. Method - what changed and why
 
 | Block | Controls | SCA delta | Rationale | Risk / side effects |
 |---|---|---|---|---|
-| patch + cleanup | apt-get full-upgrade + autoremove --purge + manual purge of residual previous kernel packages (linux-*-6.8.0-149* after dry-run check) + update-grub. Upgraded to kernel 6.8.0-155-generic and updated userland packages. | +3% (47% → 50%) (CVEs: 34→15 Critical, 780→488 High) | Remediate known CVEs in the kernel and system packages. Manual purge was required because APT retains the penultimate kernel by default, causing Wazuh to keep inventorying it and inflating vulnerability counts. | Requires system reboot (downtime). Potential driver/module incompatibility with the new kernel and loss of previous kernel fallback option in GRUB. |
+| patch + cleanup | apt-get full-upgrade + autoremove --purge + manual purge of residual previous kernel packages (linux-*-6.8.0-149* after dry-run check) + update-grub. Updated userland packages and the kernel (6.8.0-155, later 6.8.0-163). | 0% (50% → 50%); Critical 34→15 and High 780→488 on kernel 155, 8 and 344 on the final state | Remediate known CVEs in the kernel and system packages. Manual purge was required because APT retains the penultimate kernel by default, causing Wazuh to keep inventorying it and inflating vulnerability counts. | Requires system reboot (downtime). Potential driver/module incompatibility with the new kernel and loss of previous kernel fallback option in GRUB. |
 | fs | Blacklisted and disabled loading (install /bin/false) for cramfs, freevxfs, hfs, hfsplus, jffs2, udf, and usb-storage via /etc/modprobe.d/60-cis-fs.conf (CIS 1.1.1.1–1.1.1.9), plus manual audit/blocking of afs. | 0% (50% → 50%, 120/117) | Defense-in-depth to prevent loading obscure filesystem parsers or USB storage drivers. Score remained flat because checks 35500–35508 already passed on the base image, while grouped check 35509 (CIS 1.1.1.10, Condition: all) requires blocking 12 modules simultaneously—including ext, fat, and fuse—which was intentionally omitted (risk acceptance) to avoid breaking root/system mounts. | Disables USB mass storage, CD/DVD (udf), and afs mounts if ever needed locally. |
 | sysctl | Applied 25 kernel and network parameters via /etc/sysctl.d/60-cis-hardening.conf (sysctl --system), covering ASLR, ptrace restrictions, core dumps, IP forwarding, ICMP redirects, source routing, martian logging, reverse-path filtering, SYN cookies, and IPv6 RA (CIS 1.5.x, 3.3.x). | +3% (50% → 53%, 127/110) | Harden kernel memory layout against exploitation and prevent network-level attacks (IP spoofing, MITM via ICMP redirects, rogue IPv6 routers, and SYN floods). | Breaks packet routing/forwarding (cannot act as a router/VPN gateway or Docker host without ip_forward=1), blocks legitimate asymmetric routing (rp_filter=1), and prevents non-root debugging with gdb/strace (ptrace_scope=1). |
 | ssh | Hardened SSH daemon via /etc/ssh/sshd_config.d/00-cis-hardening.conf (PermitRootLogin no, MaxAuthTries 4, LoginGraceTime 60, X11Forwarding no, AllowTcpForwarding no, idle timeouts, LogLevel VERBOSE, and legal banners in /etc/issue*) validated with sshd -t (CIS 5.1.x). Left PasswordAuthentication enabled for Lab 02 brute-force simulation. | +3% (53% → 56%, 134/103) | Prevent direct root logins, block SSH tunneling/port-forwarding pivots, enforce idle session timeouts, and generate verbose authentication logs for SIEM detection. | Breaks SSH port forwarding (-L/-R tunnels), X11 GUI forwarding, and scripts relying on direct root SSH; aggressive idle timeout (45s) can drop inactive sessions. |
@@ -36,12 +37,20 @@ VM sizing, network, Wazuh version, benchmark/policy ID used.
 | aide | Installed aide and aide-common, initialized cryptographic file integrity database (aideinit -y -f), and enabled dailyaidecheck.timer (CIS 6.1.x). | +1% (59% → 60%, 157→159 Passed, 105→104 Failed, 17→16 N/A) | Establish a baseline cryptographic hash database of critical system binaries and configuration files to detect unauthorized tampering (complementary to Wazuh FIM). | High CPU/disk I/O during initial database generation and daily scans; requires manual baseline updates (aideinit) after legitimate system upgrades or configuration changes to prevent false positives. |
 
 ## 5. Accepted risks
-Controls intentionally NOT applied, with the reason (e.g., separate partitions on an already-installed VM, intentional SSH password auth for Lab 02).
+- Separate partitions: not applied to an already installed VM.
+- SSH password authentication: left enabled for the Lab 02 brute-force simulation.
+- Grouped module check 35509: not satisfied, because it also requires blocking modules such as ext, fat and fuse.
 
 ## 6. Findings and lessons learned
+- **The 47% baseline was wrong.** Ubuntu 24.04 starts SSH through `ssh.socket`. After a cold boot `/run/sshd` does not exist and `sshd -T` fails. Eight SSH checks then fail and one (35654) passes with no data. After an SSH login and an agent restart the same system scores 50%.
+- APT keeps the previous kernel, and Wazuh keeps reporting its vulnerabilities until it is purged.
+- Installing auditd turned many Not applicable checks into evaluated ones, so the score dropped before improving.
+- Vulnerability counts change between scans as the feed changes, so each figure needs a date.
 
-## 7. Interview pitch (90 seconds)
-Problem -> approach -> result -> what I would do in production (config management, drift detection, remediation SLAs).
+## 7. Method note
+I did not write the hardening script. I ran it block by block and reviewed what each block changes.
 
 ## 8. Evidence
-Links to files in `evidence/before/` and `evidence/after/` (sanitized).
+- Before: [SCA, first scan](evidence/before/sca-before.png), [SCA with SSH active](evidence/before/sca-before-ssh-active.png), [vulnerabilities](evidence/before/vuln-dashboard-before.png)
+- After: [SCA](evidence/after/sca-after.png), [vulnerabilities](evidence/after/vuln-dashboard-after.png)
+- [Hardening script](scripts/harden-ubuntu2404.sh)
