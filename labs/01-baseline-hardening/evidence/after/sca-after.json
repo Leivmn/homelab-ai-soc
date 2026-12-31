@@ -3,17 +3,17 @@
     "affected_items": [
       {
         "policy_id": "cis_ubuntu24-04",
-        "fail": 117,
-        "end_scan": "2026-12-20T16:39:20+00:00",
-        "description": "This document provides prescriptive guidance for establishing a secure configuration posture for Ubuntu Linux 24.04 LTS based on CIS benchmark for Ubuntu Linux 24.04 LTS.",
         "name": "CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0.",
-        "invalid": 42,
-        "pass": 120,
+        "description": "This document provides prescriptive guidance for establishing a secure configuration posture for Ubuntu Linux 24.04 LTS based on CIS benchmark for Ubuntu Linux 24.04 LTS.",
+        "pass": 159,
+        "start_scan": "2026-12-31T10:49:33+00:00",
         "references": "https://www.cisecurity.org/cis-benchmarks/",
-        "score": 50,
-        "start_scan": "2026-12-20T16:39:20+00:00",
+        "invalid": 16,
+        "total_checks": 279,
         "hash_file": "b796f6e2bad9a8b15dad9bdfc27450ab40ca471e5ce8d2fd821e506bd6c7c182",
-        "total_checks": 279
+        "fail": 104,
+        "score": 60,
+        "end_scan": "2026-12-31T10:49:33+00:00"
       }
     ],
     "total_affected_items": 1,
